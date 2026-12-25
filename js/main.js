@@ -79,89 +79,10 @@ if ('IntersectionObserver' in window && countEls.length) {
   countEls.forEach(el => countObserver.observe(el));
 }
 
-/* ============ hero visual: tilt, spotlight, parallax orbs ============ */
-const heroVisual = document.querySelector('.hero-visual');
-const hudFrame = document.querySelector('.hud-frame');
-const heroOrbs = document.querySelectorAll('.hud-orb');
-if (heroVisual && hudFrame && !prefersReducedMotion) {
-  heroVisual.addEventListener('mousemove', (e) => {
-    const r = heroVisual.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width;
-    const py = (e.clientY - r.top) / r.height;
-    const rx = (py - 0.5) * -8;
-    const ry = (px - 0.5) * 8;
-    hudFrame.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-    heroVisual.style.setProperty('--mx', (px * 100) + '%');
-    heroVisual.style.setProperty('--my', (py * 100) + '%');
-    heroOrbs.forEach((orb, i) => {
-      const depth = i === 0 ? 16 : 28;
-      orb.style.setProperty('--px', ((px - 0.5) * depth) + 'px');
-      orb.style.setProperty('--py', ((py - 0.5) * depth) + 'px');
-    });
-  });
-  heroVisual.addEventListener('mouseleave', () => {
-    hudFrame.style.transform = '';
-    heroOrbs.forEach(orb => { orb.style.removeProperty('--px'); orb.style.removeProperty('--py'); });
-  });
-}
-
-/* floating embers inside hero visual */
-if (hudFrame && !prefersReducedMotion) {
-  const emberColors = ['var(--primary)', 'var(--cyan)'];
-  for (let i = 0; i < 9; i++) {
-    const em = document.createElement('span');
-    em.className = 'ember';
-    const size = 2 + Math.random() * 3;
-    em.style.width = size + 'px';
-    em.style.height = size + 'px';
-    em.style.left = (8 + Math.random() * 84) + '%';
-    em.style.top = (30 + Math.random() * 55) + '%';
-    const color = emberColors[i % 2];
-    em.style.background = color;
-    em.style.color = color;
-    em.style.animationDuration = (5 + Math.random() * 4) + 's';
-    em.style.animationDelay = (-Math.random() * 8) + 's';
-    hudFrame.appendChild(em);
-  }
-}
-
-/* ============ magnetic buttons ============ */
-function magnetize(el, strength){
-  if (prefersReducedMotion) return;
-  el.addEventListener('mousemove', (e) => {
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left - r.width / 2) / r.width * strength;
-    const y = (e.clientY - r.top - r.height / 2) / r.height * strength;
-    el.style.transform = `translate(${x}px, ${y}px)`;
-  });
-  el.addEventListener('mouseleave', () => { el.style.transform = ''; });
-}
-document.querySelectorAll('.btn-cta, .btn-solid').forEach(b => magnetize(b, 9));
-document.querySelectorAll('.btn-outline').forEach(b => magnetize(b, 6));
-
-/* ============ card gloss + 3D tilt ============ */
-document.querySelectorAll('.card').forEach(card => {
-  const gloss = document.createElement('div');
-  gloss.className = 'card-gloss';
-  card.appendChild(gloss);
-
-  if (prefersReducedMotion) return;
-  card.addEventListener('mousemove', (e) => {
-    const r = card.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width;
-    const py = (e.clientY - r.top) / r.height;
-    card.style.setProperty('--mx', (px * 100) + '%');
-    card.style.setProperty('--my', (py * 100) + '%');
-    const rx = (py - 0.5) * -6;
-    const ry = (px - 0.5) * 6;
-    card.style.transition = 'transform .12s ease-out';
-    card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(0) scale(1.015)`;
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.transition = 'transform .5s cubic-bezier(.16,1,.3,1), box-shadow .3s ease';
-    card.style.transform = card.classList.contains('in-view') ? '' : card.style.transform;
-  });
-});
+/* ============ stable hero interactions ============ */
+// Removed pointer-driven 3D transforms and magnetic movement.
+// These effects can make the layout feel like it is zooming or shaking
+// on touchpads and lower-powered devices. Keep the hero visually stable.
 
 /* ============ gallery tabs: sliding indicator + reveal ============ */
 const tabs = document.querySelectorAll('.tab');

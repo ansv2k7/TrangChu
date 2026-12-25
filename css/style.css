@@ -538,13 +538,17 @@ body::after{
 .eyebrow::before{height:2px;width:28px;box-shadow:0 0 12px var(--cyan)}
 .hero-copy h1{font-size:clamp(42px,5.3vw,76px);line-height:.96;text-shadow:0 8px 35px rgba(0,0,0,.4)}
 .hero-copy h1 .line2{
-  display:block;
+  /* Keep the gradient fitted to the letters, not stretched across the full row. */
+  display:table;
+  width:max-content;
+  max-width:100%;
   margin-top:4px;
-  background:linear-gradient(100deg,#ff2d91 5%,#ff70b7 38%,#43e8ff 88%);
+  background-image:linear-gradient(100deg,#ff2d91 5%,#ff70b7 48%,#43e8ff 100%);
   background-size:180% auto;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+  background-position:0 center;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
   -webkit-text-fill-color:transparent;
   animation:gradient-flow 6s ease-in-out infinite alternate;
 }
@@ -627,4 +631,88 @@ footer .logo-text span{color:var(--cyan)!important}
 }
 @media (prefers-reduced-motion:reduce){
   .hero-copy h1 .line2,.hero-visual::before{animation:none}
+}
+
+
+/* =========================================================
+   STABILITY PATCH — reduce visual shaking, zoom-like motion
+   and unnecessary GPU work on all devices.
+   ========================================================= */
+
+/* Keep the page at a stable scale; avoid transform-driven layout effects. */
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+
+/* Hero panel enters with opacity only, never scales in/out. */
+.hero-visual {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  perspective: none !important;
+}
+.hud-frame {
+  transform: none !important;
+  transition: none !important;
+  transform-style: flat !important;
+  will-change: auto !important;
+}
+
+/* Static decorative HUD rings and glow: no continuous spinning/pulsing. */
+.hud-orb,
+.hud-orb.small {
+  animation: none !important;
+  transform: translate(-50%, -50%) !important;
+  filter: none !important;
+}
+.hud-scan { animation: none !important; top: 50%; opacity: .18; }
+.hero-visual::before {
+  animation: none !important;
+  transform: none !important;
+  filter: blur(18px);
+  opacity: .28;
+}
+
+/* Keep the esports glow, but remove zoom/scale on hover. */
+.card,
+.card:hover,
+.card.in-view,
+.card:hover [style*="background-image"],
+.card [style*="background-image"] {
+  transform: none !important;
+  transition-property: box-shadow, border-color, opacity, filter !important;
+}
+.card [style*="background-image"] { filter: none; }
+.card:hover [style*="background-image"] { filter: saturate(1.06); }
+.btn-cta, .btn-solid, .btn-outline,
+.btn-cta:hover, .btn-solid:hover, .btn-outline:hover {
+  transform: none !important;
+  transition-property: box-shadow, border-color, color, background-color !important;
+}
+.feature-icon { transition: color .2s ease, background-color .2s ease !important; }
+
+/* Avoid layout jumps from reveal animations. */
+.hero-copy > * {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+.reveal, .reveal.in-view {
+  transform: none !important;
+  transition-property: opacity, color, background-color, border-color !important;
+}
+.card { will-change: auto !important; }
+
+/* Smaller screens and touch devices should not run decorative motion. */
+@media (hover: none), (max-width: 760px) {
+  .hud-spotlight { display: none !important; }
+  .hero-visual::before { opacity: .18; }
+  .card:hover { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
 }

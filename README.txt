@@ -1,20 +1,20 @@
 THANH AN DESIGN - ESPORTS WEBSITE
 
-Cau truc:
-- index.html: cau truc trang web
-- css/style.css: giao dien, mau sac, responsive va animation
-- js/main.js: tuong tac, hieu ung cuon, loc danh muc, nut len dau trang
-- assets/images/: dat cac anh cua website vao day neu muon dung duong dan assets/images
+Cau truc du an:
+- index.html: trang web chinh
+- css/style.css: giao dien, responsive va animation
+- js/main.js: hieu ung va tuong tac
+- images/: toan bo anh goc cua website
 
-Luu y quan trong:
-Ban goc dang su dung duong dan images/... (vi du images/logo.png, images/team1.jpg).
-Hay tao thu muc images ngang hang voi index.html va copy cac anh goc vao do de khong phai sua duong dan.
+Chay thu tren may tinh:
+1. Mo thu muc du an bang Visual Studio Code.
+2. Cai extension Live Server.
+3. Chuot phai vao index.html > Open with Live Server.
 
-Chay website:
-1. Giai nen file ZIP.
-2. Mo thu muc project bang VS Code.
-3. Cai extension Live Server (khong bat buoc nhung nen dung).
-4. Click phai index.html > Open with Live Server.
-Hoac mo truc tiep index.html tren trinh duyet.
+Dang len GitHub Pages:
+1. Upload toan bo noi dung thu muc nay len repository (giu nguyen css, js, images).
+2. Vao Settings > Pages.
+3. Chon Deploy from a branch, branch main, folder /(root), roi Save.
 
-Website nay la frontend HTML + CSS + JavaScript, khong can Java backend hay npm de chay.
+Luu y: Khong doi ten hoac di chuyen thu muc images, css, js vi HTML/CSS dang goi den cac duong dan nay.
+\n\nBAN ON ON DINH HIEU UNG:\nDa tat hieu ung zoom/scale, 3D tilt theo chuot, nut magnetic va cac vong xoay lien tuc de tranh cam giac giat/zoom. Hieu ung mau sac va hover nhe van duoc giu.\n
